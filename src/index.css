@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-lavender-base: #EDE6F5;
+  --color-lavender-mist: #F6F1FB;
+  --color-lavender-silk: #E1D5EE;
+  --color-lavender-sheen: #FCFAFE;
+
+  --color-plum-primary: #7A425B;
+  --color-plum-deep: #5E2F44;
+  --color-plum-soft: #A56A83;
+  --color-plum-blush: #D7B4C4;
+
+  --color-ink-primary: #2A1B24;
+  --color-ink-muted: #5C4954;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #E8DCF3;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #E8DCF3;
+    color: #2A1B24;
+  }
+}
+
+/* Pearlescent Lavender Satin Canvas (seamless vertical drape waves across sections) */
+.lavender-silk-surface {
+  position: relative;
+  background-color: #E8DCF3;
+  background-image: linear-gradient(
+    180deg,
+    #E8DCF3 0%,
+    #F4EEFA 24%,
+    #DFD0EE 50%,
+    #F6F0FC 76%,
+    #E8DCF3 100%
+  );
+  background-size: 100% 1080px;
+  background-repeat: repeat-y;
+}
+
+/* Scrolling ambient pearlescent light pools for cohesive section-to-section depth */
+.lavender-silk-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse 72% 16% at 18% 10%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 68% 15% at 84% 28%, rgba(247, 226, 239, 0.44) 0%, rgba(247, 226, 239, 0) 74%),
+    radial-gradient(ellipse 76% 18% at 24% 52%, rgba(255, 253, 255, 0.52) 0%, rgba(255, 253, 255, 0) 72%),
+    radial-gradient(ellipse 70% 16% at 80% 72%, rgba(212, 193, 236, 0.36) 0%, rgba(212, 193, 236, 0) 74%),
+    radial-gradient(ellipse 78% 18% at 32% 92%, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+/* Fixed viewport-calibrated glossy satin reflection layer (zero-blur CSS gradients) */
+.satin-gloss-backdrop {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 14% 12%, rgba(255, 255, 255, 0.72) 0%, rgba(252, 247, 255, 0.32) 42%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(ellipse 62% 45% at 86% 84%, rgba(255, 252, 255, 0.62) 0%, rgba(246, 236, 252, 0.24) 45%, rgba(255, 255, 255, 0) 76%),
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0) 6%,
+      rgba(255, 255, 255, 0.16) 20%,
+      rgba(255, 255, 255, 0.66) 33%,
+      rgba(248, 241, 255, 0.22) 44%,
+      rgba(205, 182, 229, 0.24) 56%,
+      rgba(255, 255, 255, 0.52) 69%,
+      rgba(247, 232, 243, 0.16) 79%,
+      rgba(255, 255, 255, 0) 93%
+    );
+}
+
+/* Pearlescent iridescence & top gloss glaze */
+.satin-gloss-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0.14) 14%,
+      rgba(255, 255, 255, 0) 32%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0) 20%
+    ),
+    radial-gradient(ellipse 58% 44% at 78% 22%, rgba(247, 224, 238, 0.46) 0%, rgba(247, 224, 238, 0.14) 48%, rgba(247, 224, 238, 0) 75%),
+    radial-gradient(ellipse 60% 48% at 22% 76%, rgba(214, 196, 238, 0.42) 0%, rgba(214, 196, 238, 0) 72%);
+}
+
+/* Secondary specular satin luster sheen */
+.satin-gloss-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0) 18%,
+    rgba(255, 255, 255, 0.36) 36%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(211, 191, 233, 0.18) 60%,
+    rgba(255, 255, 255, 0.44) 74%,
+    rgba(255, 255, 255, 0) 90%
+  );
+}
+
+/* Flowing satin fold highlights (feathered with gradients and masks instead of blur filters) */
+.silk-drape-fold-one {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 14%,
+    rgba(255, 255, 255, 0.18) 30%,
+    rgba(255, 255, 255, 0.68) 43%,
+    rgba(251, 245, 255, 0.32) 51%,
+    rgba(202, 180, 226, 0.28) 65%,
+    rgba(255, 255, 255, 0) 86%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+}
+
+.silk-drape-fold-two {
+  background: linear-gradient(
+    68deg,
+    rgba(255, 255, 255, 0) 10%,
+    rgba(208, 187, 232, 0.3) 33%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(246, 232, 244, 0.28) 62%,
+    rgba(255, 255, 255, 0) 88%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+}
+
+/* Glossy translucent lavender glass panel */
+.silk-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(244, 237, 251, 0.56) 100%
+  );
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  border: 1px solid rgba(122, 66, 91, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px -12px rgba(74, 42, 66, 0.14);
+}
+
+/* Avoid expensive per-frame backdrop-filter re-blurring on continuously scrolling marquee cards */
+.marquee-viewport .silk-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(244, 237, 251, 0.72) 100%
+  );
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  contain: layout style;
+}
+
+/* Named Typography Styles (Tailwind Type Scale + GRK Kennel-inspired Fraunces + Plus Jakarta Sans + JetBrains Mono) */
+.heading-1 {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .heading-1 {
+    font-size: 3rem;
+    line-height: 1.08;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading-1 {
+    font-size: 3.75rem;
+    line-height: 1.06;
+  }
+}
+
+.heading-2 {
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .heading-2 {
+    font-size: 2.25rem;
+    line-height: 1.18;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading-2 {
+    font-size: 3rem;
+    line-height: 1.15;
+  }
+}
+
+.heading-3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .heading-3 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+.heading-5 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.title-3 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.title-4 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.body-3 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.625rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.body-6 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.button-md {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.button-sm {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.caption-3 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.caption-4 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Seamless Right-to-Left Endless Marquee */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-rtl 52s linear infinite;
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-rtl 42s linear infinite;
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+  will-change: auto;
+}
+
+@media (max-width: 640px) {
+  .marquee-track {
+    animation-duration: 38s;
+  }
+
+  .reviews-marquee-track {
+    animation-duration: 28s;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .reviews-marquee-track {
+    animation: none;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .reveal-word {
+    opacity: 1 !important;
+    color: inherit !important;
+    transition: none !important;
+  }
+}
