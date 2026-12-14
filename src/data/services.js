@@ -112,7 +112,7 @@ export const SERVICES_LIST = [
   },
   {
     id: 'pellikuthuru',
-    title: 'Pellikuthuru',
+    title: 'Bride to Be',
     description: 'Auspicious, traditional glow for pre-bridal rituals.',
     detailDescription:
       'Warm, glowing traditional styling created for the Pellikuthuru ceremony, honoring cultural customs with luminous skin prep, soft kohl-lined eyes, and fresh floral hair adornment.',
@@ -204,7 +204,7 @@ export const SERVICES_LIST = [
   },
   {
     id: 'sreemantham',
-    title: 'Sreemantham',
+    title: 'Baby Shower',
     description: 'Serene, radiant styling for baby shower blessings.',
     detailDescription:
       'Gentle, breathable makeup and comfortable traditional styling for expecting mothers celebrating Sreemantham, highlighting natural radiance with soft warmth and unhurried home care.',
